@@ -3,6 +3,9 @@
 <div align="center"> <img src="image/full.png" alt="HTR-ConvText Architecture" width="800"/> </div>
 
 <p align="center">
+  <a href="https://hnam-1765.github.io/HTR-ConvText/">
+    <img alt="Project Page" src="https://img.shields.io/badge/Project%20Page-HTR--ConvText-1f4f86.svg">
+  </a>
   <a href="https://huggingface.co/DAIR-Group/HTR-ConvText">
     <img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-blue">
   </a>
