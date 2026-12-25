@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTR-ConvText: Leveraging Convolution and Textual Information for Handwritten Text Recognition</title>
+<meta name="description" content="HTR-ConvText reads handwritten lines in English, Vietnamese, Italian and German without pretraining or synthetic data.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <h1><b>HTR-ConvText</b><span class="sr">: </span><span>Leveraging Convolution and Textual Information for Handwritten Text Recognition</span></h1>
+  <p class="authors"><span>Pham Thach Thanh Truc</span> <span>Dang Hoai Nam</span> <span>Huynh Tong Dang Khoa</span> <span>Vo Nguyen Le Duy</span></p>
+  <p class="affil"><span>University of Information Technology</span> <span>Vietnam National University, Ho Chi Minh City</span></p>
+  <p class="venue">arXiv preprint, December 2025</p>
+  <ul class="links">
+    <li><a href="https://arxiv.org/pdf/2512.05021"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3.5 1.75h5.75L12.75 5.25v9h-9.25zM9 2v3.5h3.5M5.75 8.5h4.5M5.75 11h4.5"/></svg>Paper</a></li>
+    <li><a href="https://arxiv.org/abs/2512.05021"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M3.5 1.75h5.75L12.75 5.25v9h-9.25zM9 2v3.5h3.5M5.75 8.5h4.5M5.75 11h4.5"/></svg>arXiv</a></li>
+    <li><a href="https://github.com/DAIR-Group/HTR-ConvText"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></li>
+    <li><a href="https://huggingface.co/DAIR-Group/HTR-ConvText"><i aria-hidden="true">🤗</i>Hugging Face</a></li>
+  </ul>
+</header>
+
+<main>
+
+<section class="wrap teaser" aria-labelledby="t">
+  <h2 id="t">It reads handwritten lines in four languages, trained only on each dataset’s own pages</h2>
+  <div class="notes">
+      <figure class="note">
+        <p class="tag">English, IAM</p>
+        <div class="slip"><img src="img/iam.png" width="701" height="90" alt="Handwritten line: broth, or brew, A hotch-potch of all"></div>
+        <figcaption>
+          <p class="tag ours">Read by HTR-ConvText</p>
+          <p class="read" lang="en">broth, or brew<mark>.</mark> A hotch-potch of all</p>
+          <p class="tag">One slip: the page has a comma after “brew”.</p>
+        </figcaption>
+      </figure>
+      <figure class="note">
+        <p class="tag">Vietnamese, HANDS-VNOnDB</p>
+        <div class="slip"><img src="img/vn.png" width="686" height="100" alt="Handwritten line: mỗi năm khoảng 5 - 10 căn. Trong khoảng thời gian 1990 - 2000, huê lợi"></div>
+        <figcaption>
+          <p class="tag ours">Read by HTR-ConvText</p>
+          <p class="read" lang="vi">mỗi năm khoảng <span class="nb">5 - 10</span> căn. Trong khoảng thời gian <span class="nb">1990 - 2000</span>, huê lợi</p>
+        </figcaption>
+      </figure>
+      <figure class="note">
+        <p class="tag">Italian, LAM</p>
+        <div class="slip"><img src="img/lam.png" width="701" height="86" alt="Handwritten line: gran freddo, e alcuni ricordi di neve. Mi"></div>
+        <figcaption>
+          <p class="tag ours">Read by HTR-ConvText</p>
+          <p class="read" lang="it">gran freddo, e alcuni ricordi di neve. Mi</p>
+        </figcaption>
+      </figure>
+      <figure class="note">
+        <p class="tag">German, READ2016</p>
+        <div class="slip"><img src="img/read.png" width="702" height="85" alt="Handwritten line: vnd Lanndtrichter, herrn"></div>
+        <figcaption>
+          <p class="tag ours">Read by HTR-ConvText</p>
+          <p class="read" lang="de">vnd Lanndtrichter, herrn</p>
+        </figcaption>
+      </figure>
+  </div>
+</section>
+
+<section class="wrap new" aria-label="Contributions">
+  <div><h3>Small strokes and whole lines</h3><p>MVP blocks add attention to a convolutional backbone, so it sees the shape of a line and details as small as a tone mark.</p></div>
+  <div><h3>A shorter path through the line</h3><p>The ConvText encoder mixes attention with convolution and halves the sequence in the middle, which cuts the cost of attention.</p></div>
+  <div><h3>Language help, in training only</h3><p>The Textual Context Module teaches the encoder which letters belong together, then is removed. Reading takes no extra time.</p></div>
+</section>
+
+<section class="wrap">
+  <h2>How it works</h2>
+  <p class="text">The backbone turns a line image into a sequence of visual features. The ConvText encoder processes that sequence at full length, then at half length, then at full length again, and a CTC head writes out the characters. During training, the Textual Context Module also predicts each character from the image and from the letters on its left and right.</p>
+  <figure class="arch">
+    <div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens">
+      <img src="architecture.png" width="1078" height="760" alt="HTR-ConvText architecture. A handwritten line passes through alternating CNN and MVP blocks. The features go to the ConvText encoder, which downsamples and upsamples the sequence between ConvText blocks and ends in an MLP head with CTC loss. A second branch, the Textual Context Module, uses cross-attention between the features and the left and right text, and ends in a classifier with cross-entropy loss.">
+    </div>
+    <figcaption>The Textual Context Module, bottom right, is used only during training. <a href="architecture.png">Open full size</a></figcaption>
+  </figure>
+</section>
+
+<section class="wrap">
+  <h2>Where it still slips</h2>
+  <p class="text">One failure from each dataset, with every wrong character marked.</p>
+  <div class="misses">
+      <figure class="miss">
+        <div class="slip"><img src="img/iam-miss.png" width="723" height="94" alt="Handwritten line: that they would be in the next one, Moon and her"></div>
+        <figcaption>
+          <dl>
+            <div><dt>Read</dt><dd lang="en">that they would be in the <mark>bst</mark> next one<mark>.</mark> Moon and her</dd></div>
+            <div><dt>Correct</dt><dd lang="en">that they would be in the next one, Moon and her</dd></div>
+          </dl>
+          <p>A crossed-out word is read as if it were text.</p>
+        </figcaption>
+      </figure>
+      <figure class="miss">
+        <div class="slip"><img src="img/vn-miss.png" width="674" height="96" alt="Handwritten line: người chết có mồ mả. Cho nhà tức là gánh hết phân nửa lo toan, họ chỉ"></div>
+        <figcaption>
+          <dl>
+            <div><dt>Read</dt><dd lang="vi">người chết có mồ m<mark>á</mark>. Cho nhà tức là gánh hết ph<mark>ầ</mark>n n<mark>ữ</mark>a lo toan, họ chỉ</dd></div>
+            <div><dt>Correct</dt><dd lang="vi">người chết có mồ mả. Cho nhà tức là gánh hết phân nửa lo toan, họ chỉ</dd></div>
+          </dl>
+          <p>Tone marks written tight against the vowel get confused.</p>
+        </figcaption>
+      </figure>
+      <figure class="miss">
+        <div class="slip"><img src="img/lam-miss.png" width="705" height="85" alt="Handwritten line: vi osservi da me tuttavia sento non giovar-"></div>
+        <figcaption>
+          <dl>
+            <div><dt>Read</dt><dd lang="it"><mark>s</mark>i osservi da me tuttavia sento non giovar-</dd></div>
+            <div><dt>Correct</dt><dd lang="it">vi osservi da me tuttavia sento non giovar-</dd></div>
+          </dl>
+          <p>The “v” has an unusually tall stroke.</p>
+        </figcaption>
+      </figure>
+      <figure class="miss">
+        <div class="slip"><img src="img/read-miss.png" width="722" height="88" alt="Handwritten line: Haūbtman Cristoffen"></div>
+        <figcaption>
+          <dl>
+            <div><dt>Read</dt><dd lang="de">Haūbtman Cristoffe<mark>m</mark></dd></div>
+            <div><dt>Correct</dt><dd lang="de">Haūbtman Cristoffen</dd></div>
+          </dl>
+          <p>Long joined strokes turn “n” into “m”.</p>
+        </figcaption>
+      </figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Results</h2>
+  <div class="scroll tbl" tabindex="0" role="region" aria-label="Results table, scrolls sideways on small screens">
+    <table>
+      <thead>
+        <tr><td></td><th colspan="2" scope="colgroup" class="group">IAM<span>English</span></th><th colspan="2" scope="colgroup" class="group">HANDS-VNOnDB<span>Vietnamese</span></th><th colspan="2" scope="colgroup" class="group">LAM<span>Italian</span></th><th colspan="2" scope="colgroup" class="group">READ2016<span>German</span></th></tr>
+        <tr class="sub"><th scope="col">Method</th><th scope="col">CER</th><th scope="col">WER</th><th scope="col">CER</th><th scope="col">WER</th><th scope="col">CER</th><th scope="col">WER</th><th scope="col">CER</th><th scope="col">WER</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ours"><th scope="row">HTR-ConvText</th><td><b>4.0</b></td><td><b>12.9</b></td><td><b>3.45</b></td><td><b>8.9</b></td><td><b>2.7</b></td><td><b>7.0</b></td><td><b>3.6</b></td><td><b>15.7</b></td></tr>
+        <tr><th scope="row">HTR-VT</th><td>4.7</td><td>14.9</td><td>4.26</td><td>11.2</td><td>2.8</td><td>7.4</td><td>3.9</td><td>16.5</td></tr>
+        <tr><th scope="row">OrigamiNet</th><td>4.8</td><td></td><td>7.6</td><td>22.6</td><td>3.0</td><td>11.0</td><td></td><td></td></tr>
+        <tr><th scope="row">VAN</th><td>5.0</td><td>16.3</td><td></td><td></td><td></td><td></td><td>4.1</td><td>16.3</td></tr>
+        <tr><th scope="row">TrOCR</th><td>7.3</td><td>37.5</td><td></td><td></td><td>3.6</td><td>11.6</td><td></td><td></td></tr>
+        <tr><th scope="row">CNN + BLSTM</th><td>7.7</td><td>26.3</td><td>10.53</td><td>29.1</td><td>5.8</td><td>18.4</td><td>4.7</td><td></td></tr>
+        <tr><th scope="row">CRNN</th><td>7.8</td><td>27.8</td><td></td><td></td><td>3.8</td><td>12.9</td><td></td><td></td></tr>
+        <tr><th scope="row">GFCN</th><td>8.0</td><td>28.6</td><td>8.4</td><td>24.2</td><td>5.2</td><td>18.5</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">Character and word error rates (CER, WER) on the test sets, in percent. Lower is better, and bold marks the lowest. Empty cells are not reported in the paper. Each row uses the method’s lowest CER in the paper’s table, some of them re-runs by the LAM authors.</p>
+  <h3 class="mid">What each part adds</h3>
+  <div class="scroll tbl small" tabindex="0" role="region" aria-label="Ablation table">
+    <table>
+      <thead>
+        <tr class="sub one"><th scope="col">Model</th><th scope="col">CER</th><th scope="col">WER</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Vision Transformer on ResNet</th><td>6.25</td><td>20.05</td></tr>
+        <tr><th scope="row">+ ConvText blocks</th><td>4.87</td><td>15.38</td></tr>
+        <tr><th scope="row">+ Textual Context Module</th><td>4.19</td><td>13.15</td></tr>
+        <tr class="ours"><th scope="row">+ MVP blocks</th><td><b>4.02</b></td><td><b>12.91</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="cap">Each row adds one part to the row above, on IAM.</p>
+</section>
+
+<section class="wrap">
+  <h2>Limits</h2>
+  <ul class="text limits">
+    <li>It has 65.9 million parameters, more than HTR-VT (53.5 million) and far more than VAN (2.7 million).</li>
+    <li>On LAM, the largest dataset, the lead over HTR-VT is small: a CER of 2.7 against 2.8.</li>
+    <li>It uses no pretraining or synthetic data. With both, TrOCR-Large reports a lower CER on IAM, 2.89, in <a href="https://arxiv.org/abs/2109.10282">its own paper</a>.</li>
+  </ul>
+</section>
+
+<section class="wrap cite" id="cite">
+  <h2>Cite this paper</h2>
+  <p class="text">Truc, P. T. T., Nam, D. H., Khoa, H. T. D., &amp; Duy, V. N. L. (2025). <em>HTR-ConvText: Leveraging convolution and textual information for handwritten text recognition</em>. arXiv. <a href="https://arxiv.org/abs/2512.05021">https://arxiv.org/abs/2512.05021</a></p>
+  <div class="bib">
+    <pre id="bib" tabindex="0">@misc{truc2025htrconvtex,
+  title         = {{HTR-ConvText}: Leveraging Convolution and Textual
+                   Information for Handwritten Text Recognition},
+  author        = {Pham Thach Thanh Truc and Dang Hoai Nam and
+                   Huynh Tong Dang Khoa and Vo Nguyen Le Duy},
+  year          = {2025},
+  eprint        = {2512.05021},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2512.05021}
+}</pre>
+    <p><button type="button" id="copy">Copy BibTeX</button><span id="copied" role="status"></span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p>The code is adapted from <a href="https://github.com/Intellindust-AI-Lab/HTR-VT">HTR-VT</a>.</p>
+</footer>
+
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var bib = document.getElementById('bib'), out = document.getElementById('copied');
+  function select() {
+    getSelection().selectAllChildren(bib);
+    out.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.';
+  }
+  if (!navigator.clipboard) return select();
+  navigator.clipboard.writeText(bib.textContent).then(function () { out.textContent = 'BibTeX copied'; }, select);
+});
+</script>
+</body>
+</html>
